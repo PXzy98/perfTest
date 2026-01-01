@@ -1,0 +1,130 @@
+# ============================================================
+# Qwen3 性能测试 - 依赖清单
+# ============================================================
+#
+# 安装方法：pip install -r requirements.txt
+#
+# 注意：PyTorch 需要根据您的显卡类型单独安装（见下方说明）
+# ============================================================
+
+# 核心依赖（所有平台通用）
+transformers>=4.40.0
+huggingface_hub>=0.20.0
+psutil>=5.9.0
+accelerate>=0.25.0
+safetensors>=0.4.0
+
+# ============================================================
+# PyTorch 安装指南（请根据您的显卡选择一种方式）
+# ============================================================
+#
+# ==================== NVIDIA 显卡 ====================
+#
+# --- RTX 50 系列 (Blackwell, 2025+) ---
+# 需要 CUDA 12.6+ 和 PyTorch 2.5+
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+#
+# --- RTX 40 系列 (Ada Lovelace, 4090/4080/4070 等) ---
+# 推荐 CUDA 12.1 或 12.4
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# 或
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+#
+# --- RTX 30 系列 (Ampere, 3090/3080/3070/3060 等) ---
+# 推荐 CUDA 11.8 或 12.1
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# 或
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#
+# --- RTX 20 系列 (Turing, 2080/2070/2060 等) ---
+# 推荐 CUDA 11.8（最后支持的版本）
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#
+# --- GTX 10 系列及更老 (Pascal, 1080/1070/1060 等) ---
+# 推荐 CUDA 11.8
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#
+# ==================== AMD 显卡 ====================
+#
+# --- RX 9000 系列 (RDNA 4, 2025+) ---
+# Windows: 使用 ROCm SDK（实验性，可能不稳定）
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm6.2
+#
+# Linux (推荐):
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm6.2
+#
+# --- RX 7000 系列 (RDNA 3, 7900 XTX/7800 XT 等) ---
+# Linux (推荐):
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm6.0
+#
+# Windows: 使用 DirectML (见下方)
+#
+# --- RX 6000 系列 (RDNA 2, 6900 XT/6800 XT 等) ---
+# Linux:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm5.7
+#
+# Windows: 使用 DirectML (见下方)
+#
+# --- Windows AMD 通用方案 (DirectML) ---
+# 适用于所有 AMD 显卡，但性能可能不如 ROCm
+# pip install torch torchvision torchaudio
+# pip install torch-directml
+# 然后在 main.py 中设置: CONFIG["DEVICE"] = "dml"
+#
+# ==================== Intel 显卡 ====================
+#
+# --- Intel Arc 系列 (A770/A750/A580 等) ---
+# 使用 Intel Extension for PyTorch (IPEX)
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# pip install intel-extension-for-pytorch
+# pip install oneccl_bind_pt --extra-index-url https://pytorch-extension.intel.com/release-whl/stable/xpu/us/
+#
+# --- Intel 集成显卡 (UHD/Iris) ---
+# 推荐使用 CPU 模式或 OpenVINO
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# pip install openvino openvino-tokenizers
+#
+# ==================== 无显卡 / CPU 模式 ====================
+#
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# 然后在 main.py 中设置: CONFIG["DEVICE"] = "cpu"
+#
+# ==================== Apple Silicon (M1/M2/M3/M4) ====================
+#
+# pip install torch torchvision torchaudio
+# 然后在 main.py 中设置: CONFIG["DEVICE"] = "mps"
+#
+# ============================================================
+# 快速安装脚本
+# ============================================================
+#
+# Windows PowerShell 一键安装示例（NVIDIA RTX 40 系列）：
+# ```
+# pip install -r requirements.txt
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# ```
+#
+# Linux Bash 一键安装示例（AMD RX 7000 系列）：
+# ```
+# pip install -r requirements.txt
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm6.0
+# ```
+#
+# ============================================================
+# 验证安装
+# ============================================================
+#
+# 运行以下 Python 代码验证：
+# ```python
+# import torch
+# print(f"PyTorch 版本: {torch.__version__}")
+# print(f"CUDA 可用: {torch.cuda.is_available()}")
+# if torch.cuda.is_available():
+#     print(f"CUDA 版本: {torch.version.cuda}")
+#     print(f"GPU 名称: {torch.cuda.get_device_name(0)}")
+# if hasattr(torch.version, 'hip') and torch.version.hip:
+#     print(f"ROCm 版本: {torch.version.hip}")
+# ```
+#
+# ============================================================
+
